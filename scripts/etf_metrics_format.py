@@ -1,7 +1,7 @@
 """Columnar public encoding for ``data/etf_metrics_daily.json``.
 
 The file is produced by the private repository's local publisher
-(``export_public_dashboard`` in Diamond-Creek-Execution, commit subject
+(``export_public_dashboard`` in the private execution repo, commit subject
 ``publish sanitized dashboard bundle (local runner)``). That exporter is not
 in this repository. It must write the shape below; this module is the
 contract and the converter for a row-oriented file that is already here.

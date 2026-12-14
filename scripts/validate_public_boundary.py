@@ -43,13 +43,29 @@ ALLOWED_TOP_LEVEL = {
 FORBIDDEN_PATH_PARTS = {
     "backend",
     "config",
-    "dcq",
     "legacy",
     "notebooks",
     "outputs",
     "risk_dashboard",
     "site",
 }
+# Private package directory names, kept as SHA-256 digests of the lower-cased
+# name so this public file does not spell them out. Same rule as
+# FORBIDDEN_PATH_PARTS: no path component may be one of them.
+FORBIDDEN_PATH_PART_DIGESTS = {
+    "6421812692a3cd6df6f41f58386fa7ed6627940dd07fdafafb6baf203169f2da",
+}
+
+
+def _forbidden_path_part(parts: tuple[str, ...]) -> bool:
+    if FORBIDDEN_PATH_PARTS.intersection(parts):
+        return True
+    return any(
+        hashlib.sha256(part.lower().encode("utf-8")).hexdigest() in FORBIDDEN_PATH_PART_DIGESTS
+        for part in parts
+    )
+
+
 FORBIDDEN_FILES = {
     "daily_screener.py",
     "docker-compose.yml",
@@ -96,7 +112,7 @@ REQUIRED_FILES = {
 def _assert_borrow_sign_convention(payload: dict) -> None:
     """Fail closed on HTB-as-rebate / spot-vs-avg polarity clashes.
 
-    Mirrors Diamond-Creek-Execution ``export_public_dashboard._assert_borrow_sign_convention``
+    Mirrors the private exporter's ``export_public_dashboard._assert_borrow_sign_convention``
     so Pages deploys cannot ship a flipped Olympus publish even if CI bypasses the exporter.
     """
     records = payload.get("records")
@@ -221,7 +237,7 @@ def validate() -> None:
             continue
         rel = path.relative_to(ROOT).as_posix()
         seen.add(rel)
-        if rel in FORBIDDEN_FILES or FORBIDDEN_PATH_PARTS.intersection(path.parts):
+        if rel in FORBIDDEN_FILES or _forbidden_path_part(path.parts):
             raise AssertionError(f"private path in public repository: {rel}")
         size = path.stat().st_size
         if size > MAX_FILE_BYTES:
@@ -295,7 +311,7 @@ def validate() -> None:
         raise AssertionError(
             "etf_metrics_daily.json must be columnar_v1 so it stays under the "
             "Cloudflare Pages 25 MiB file cap. The private exporter "
-            "(Diamond-Creek-Execution export_public_dashboard, the "
+            "(export_public_dashboard in the private execution repo, the "
             "'publish sanitized dashboard bundle (local runner)' commit) has to "
             "write that shape; see scripts/etf_metrics_format.py."
         )

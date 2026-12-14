@@ -16,7 +16,7 @@ Never add:
 
 - execution, order, locate, or rebalance code;
 - portfolio construction, sizing, solver, cadence, hedge, or ratchet code;
-- `dcq/`, private config, broker clients, account reports, positions, NAV, P&L,
+- the private execution package, private config, broker clients, account reports, positions, NAV, P&L,
   trades, financing, or private risk snapshots;
 - plaintext credentials, account identifiers, private keys, or `.env`;
 - **any credential material or client-side login gate.** This repository is
@@ -27,7 +27,7 @@ Never add:
   only gate; `validate_public_boundary.py` fails the build if a credential file
   or in-page gate reappears;
 - a checkout, submodule, package import, or runtime dependency on
-  `Diamond-Creek-Execution`.
+  the private execution repository.
 
 The only bridge is the sanitized `data/public_bundle_manifest.json` export.
 
