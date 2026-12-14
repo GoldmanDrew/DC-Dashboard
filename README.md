@@ -45,7 +45,7 @@ npm test
 ## Access control
 
 Access is enforced by **Cloudflare Access** in front of both
-`app.diamond-creek-risk.workers.dev` and the Pages hostname. There is
+the Worker hostname and the Pages hostname. There is
 deliberately no login in this repository: it is public, so any credential file
 here is world-readable via `raw.githubusercontent.com`, and a client-side gate
 over public files gates nothing. Account-specific Clear Street data is never

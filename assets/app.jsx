@@ -1,4 +1,4 @@
-/* Diamond Creek risk dashboard -- application source.
+/* Risk dashboard -- application source.
  *
  * Extracted verbatim from the inline <script type="text/babel"> block that
  * used to live in index.html. That block was 13k+ lines of JSX compiled in the
@@ -1951,7 +1951,7 @@ const HIGH_DELTA_THRESHOLD = 1.5;
 
 function DashboardRoot() {
   // Access control lives in Cloudflare Access, in front of both
-  // app.diamond-creek-risk.workers.dev and the dc-dashboard Pages hostname.
+  // the Worker hostname and the dc-dashboard Pages hostname.
   //
   // There used to be a second, in-page gate here that fetched a credential file
   // and verified a password hash in the browser. It was removed because this
@@ -7117,7 +7117,7 @@ function ChartPage({ record, onBack, chartVolLookbackRange, setChartVolLookbackR
     () => borrowDisplay(r, etfBorrowSeries, { dashboardBuildTime }),
     [r, etfBorrowSeries, dashboardBuildTime],
   );
-  /** Recompute each render (Diamond-Creek-Quant parity) so control edits always refresh without useMemo dep churn. */
+  /** Recompute each render (execution-repo parity) so control edits always refresh without useMemo dep churn. */
   const pairBacktestResult = (() => {
     const sim = typeof window !== 'undefined' && window.PairBacktest
       && typeof window.PairBacktest.simulateInversePairBacktest === 'function'
